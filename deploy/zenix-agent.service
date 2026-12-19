@@ -1,0 +1,18 @@
+[Unit]
+Description=Zenix Ops agent (giám sát server cho app mobile)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/zenix-agent -config /etc/zenix-agent/config.json
+Restart=always
+RestartSec=5
+# Cần root để: đọc docker.sock, systemctl restart, swapoff/swapon, drop_caches, fail2ban-client.
+User=root
+NoNewPrivileges=yes
+ProtectHome=read-only
+PrivateTmp=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

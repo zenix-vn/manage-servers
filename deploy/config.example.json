@@ -1,0 +1,27 @@
+{
+  "server_name": "zenix-server",
+  "listen": "127.0.0.1:18600",
+  "token_file": "/etc/zenix-agent/token",
+  "data_dir": "/var/lib/zenix-agent",
+  "journal_max_size": "500M",
+  "services": [
+    { "name": "lshttpd", "restartable": true },
+    { "name": "mariadb", "restartable": true },
+    { "name": "valkey", "restartable": true },
+    { "name": "fail2ban", "restartable": true },
+    { "name": "crond", "restartable": true },
+    { "name": "shopee-web", "restartable": true },
+    { "name": "ai-server-admin", "restartable": true },
+    { "name": "english-learner-admin", "restartable": true },
+    { "name": "docker", "restartable": false },
+    { "name": "sshd", "restartable": false },
+    { "name": "firewalld", "restartable": false }
+  ],
+  "ignore_containers": [],
+  "ignore_certs": [],
+  "thresholds": {
+    "cpu": 90, "load_per_core": 1.5, "mem": 90, "swap": 80,
+    "disk_warn": 85, "disk_crit": 95, "cert_days": 14
+  },
+  "telegram": { "bot_token": "", "chat_id": "" }
+}
